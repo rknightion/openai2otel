@@ -15,15 +15,11 @@ Run `just` with stdin from `/dev/null`.
 
 ## Queue
 
-- The queue is `just tracker queue`: open issues at Status Ready on the rknightion user Project #7. The
-  Project holds other repositories' issues too, and `queue` returns at most 100 items, so it can omit
-  this repository's: a charter selects with `gh issue list -R rknightion/openai2otel --state open` and
-  checks Status per issue. Every issue title ends with its work package, `(WPn)`, as in
-  `docs/architecture.md`.
-- A charter selects work by labels and Project fields (Status, Lane, Priority, Effort); a
-  `needs-triage` or `needs-owner` issue is never queued.
-- Only the root, or the interactive main thread outside a loop, writes issues and the Project, and
-  always through `just tracker`. A lane returns the status change and the ticks it wants.
+- The queue is open issues labelled `ready` (`gh issue list --state open --label ready`).
+  Every issue title ends with its work package, `(WPn)`, as in `docs/architecture.md`.
+- A charter selects among ready issues by kind, area, repo-local labels and priority (`p1` to `p3`).
+- Only the root, or the interactive main thread outside a loop, writes issues and
+  labels, using `gh`. A lane returns the status change and the ticks it wants.
 - A queue row names the issue as `#N`. There is no board and no legacy id map.
 
 Maintainers: the working model is `/Users/rob/repos/agent-docs/docs/github-tracker.md` (private).
@@ -49,7 +45,7 @@ Maintainers: the working model is `/Users/rob/repos/agent-docs/docs/github-track
   `probe-traffic`) is never routed to a lane. A pull request that changes `.github/workflows/` carries
   `Task: none, <reason>`, and the owner closes its issue after merge.
 - Usage testdata for WP17 to WP19 is captured by the maintainer with `liveproof capture-usage` before
-  the issue goes Ready.
+  the issue is labelled `ready`.
 - graph2otel and polylens2otel are AGPL until their relicence to Apache-2.0 lands: never copy code from
   them before that; follow their patterns or port from cf2otel or tailscale2otel.
 
